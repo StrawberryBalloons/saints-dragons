@@ -11,191 +11,192 @@ import com.strawberry.saintsdragons.server.entity.dragons.Mossback;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffects;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.function.Supplier;
 
 public class ModItems {
 
-    public static final Supplier<Item> RAEVYX_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item> RAEVYX_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("raevyx_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.RAEVYX,
+                    () -> new SpawnEggItem(
+                            ModEntities.RAEVYX.get(),
                             0x000000, 0x8B0000,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> STEGONAUT_SPAWN_EGG =
+//    public static final DeferredHolder<Item, Item>  STEGONAUT_SPAWN_EGG =
+//            SaintsDragonsCommon.ITEMS.register("stegonaut_spawn_egg",
+//                    () -> new SpawnEggItem(
+//                            ModEntities.STEGONAUT,
+//                            0x9E8B70, 0x7148AC,
+//                            new Item.Properties()
+//                    ));
+    public static final DeferredHolder<Item, Item>  STEGONAUT_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("stegonaut_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.STEGONAUT,
-                            0x9E8B70, 0x7148AC,
-                            new Item.Properties()
-                    ));
+                    () -> new SpawnEggItem(ModEntities.STEGONAUT.get(), 0x9E8B70, 0x7148AC, new Item.Properties()));
 
-    public static final Supplier<Item> CINDERVANE_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  CINDERVANE_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("cindervane_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.CINDERVANE,
+                    () -> new SpawnEggItem(
+                            ModEntities.CINDERVANE.get(),
                             0xF88017, 0x414F49,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> VARASUCHUS_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  VARASUCHUS_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("varasuchus_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.VARASUCHUS,
+                    () -> new SpawnEggItem(
+                            ModEntities.VARASUCHUS.get(),
                             0x849B59, 0xE8CE74,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> IGNIVORUS_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  IGNIVORUS_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("ignivorus_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.IGNIVORUS,
+                    () -> new SpawnEggItem(
+                            ModEntities.IGNIVORUS.get(),
                             0x0A0A0A, 0x5A5A5A,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> VOLITANS_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  VOLITANS_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("volitans_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.VOLITANS,
+                    () -> new SpawnEggItem(
+                            ModEntities.VOLITANS.get(),
                             0x2E6B7A, 0x9AD0D9,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> NULLJAW_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  NULLJAW_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("nulljaw_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.NULLJAW,
+                    () -> new SpawnEggItem(
+                            ModEntities.NULLJAW.get(),
                             0x121118, 0x7E8BA6,
                             new Item.Properties()
                     ));
-    public static final Supplier<Item> ATROXIIA_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  ATROXIIA_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("atroxiia_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.ATROXIIA,
+                    () -> new SpawnEggItem(
+                            ModEntities.ATROXIIA.get(),
                             0xFFFFFF, 0x808080,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> MOOP_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  MOOP_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("moop_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.MOOP,
+                    () -> new SpawnEggItem(
+                            ModEntities.MOOP.get(),
                             0x8CC7C8, 0xF2E5B8,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> MOSSBACK_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  MOSSBACK_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("mossback_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.MOSSBACK,
+                    () -> new SpawnEggItem(
+                            ModEntities.MOSSBACK.get(),
                             0x4F6F3A, 0xB7C46A,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> LATCHER_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  LATCHER_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("latcher_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.LATCHER,
+                    () -> new SpawnEggItem(
+                            ModEntities.LATCHER.get(),
                             0x000000, 0xFFFFFF,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> WINGED_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  WINGED_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("winged_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.WINGED,
+                    () -> new SpawnEggItem(
+                            ModEntities.WINGED.get(),
                             0x000000, 0xFFFFFF,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> WHETTLED_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  WHETTLED_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("whettled_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.WHETTLED,
+                    () -> new SpawnEggItem(
+                            ModEntities.WHETTLED.get(),
                             0x000000, 0xFFFFFF,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> DRACONIAN_SWARM_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  DRACONIAN_SWARM_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("draconian_swarm_spawn_egg",
-                    () -> Services.PLATFORM.createDraconianSwarmSpawnEgg(
-                            ModEntities.LATCHER,
+                    () -> new SpawnEggItem(
+                            ModEntities.LATCHER.get(),
                             0x000000, 0xFFFFFF,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> DRACONIAN_FLESH =
+    public static final DeferredHolder<Item, Item>  DRACONIAN_FLESH =
             SaintsDragonsCommon.ITEMS.register("draconian_flesh", () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> DRAGON_SEAL_STONE =
+    public static final DeferredHolder<Item, Item>  DRAGON_SEAL_STONE =
             SaintsDragonsCommon.ITEMS.register("dragon_seal_stone", () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> DRAGON_BINDER_CORE =
+    public static final DeferredHolder<Item, Item>  DRAGON_BINDER_CORE =
             SaintsDragonsCommon.ITEMS.register("dragon_binder_core", () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> RAW_WORLDROOT =
+    public static final DeferredHolder<Item, Item>  RAW_WORLDROOT =
             SaintsDragonsCommon.ITEMS.register("raw_worldroot", () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> DRAGONHEART_CHUNK =
+    public static final DeferredHolder<Item, Item>  DRAGONHEART_CHUNK =
             SaintsDragonsCommon.ITEMS.register("dragonheart_chunk", () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> DRAGONHEART_ALLOY =
+    public static final DeferredHolder<Item, Item>  DRAGONHEART_ALLOY =
             SaintsDragonsCommon.ITEMS.register("dragonheart_alloy", () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> WORLDROOT_INGOT =
+    public static final DeferredHolder<Item, Item>  WORLDROOT_INGOT =
             SaintsDragonsCommon.ITEMS.register("worldroot_ingot", () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> WORLDROOT_SWORD =
+    public static final DeferredHolder<Item, Item>  WORLDROOT_SWORD =
             SaintsDragonsCommon.ITEMS.register("worldroot_sword",
                     () -> new ConfiguredWorldrootItems.Sword(new Item.Properties()));
 
-    public static final Supplier<Item> BLOOD_TEMPEST_KATANA =
+    public static final DeferredHolder<Item, Item>  BLOOD_TEMPEST_KATANA =
             SaintsDragonsCommon.ITEMS.register("blood_tempest_katana",
-                    () -> Services.PLATFORM.createDragonheartSword(
-                            DragonheartWeaponTier.CHUNK, 3, -1.0F, 5.0D, 0.8F,
+                    () -> new SwordItem(
+                            DragonheartWeaponTier.CHUNK,
                             new Item.Properties().rarity(Rarity.RARE)));
 
-    public static final Supplier<Item> DRAGONLORD_SWORD =
+    public static final DeferredHolder<Item, Item>  DRAGONLORD_SWORD =
             SaintsDragonsCommon.ITEMS.register("dragonlord_sword",
-                    () -> Services.PLATFORM.createDragonheartSword(
-                            DragonheartWeaponTier.ALLOY, 5, -2.6F, 7.0D, 0.0F,
+                    () -> new SwordItem(
+                            DragonheartWeaponTier.ALLOY,
                             new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
 
-    public static final Supplier<Item> WORLDROOT_PICKAXE =
+    public static final DeferredHolder<Item, Item>  WORLDROOT_PICKAXE =
             SaintsDragonsCommon.ITEMS.register("worldroot_pickaxe",
                     () -> new ConfiguredWorldrootItems.Pickaxe(new Item.Properties()));
 
-    public static final Supplier<Item> WORLDROOT_AXE =
+    public static final DeferredHolder<Item, Item>  WORLDROOT_AXE =
             SaintsDragonsCommon.ITEMS.register("worldroot_axe",
                     () -> new ConfiguredWorldrootItems.Axe(new Item.Properties()));
 
-    public static final Supplier<Item> WORLDROOT_SHOVEL =
+    public static final DeferredHolder<Item, Item>  WORLDROOT_SHOVEL =
             SaintsDragonsCommon.ITEMS.register("worldroot_shovel",
                     () -> new ConfiguredWorldrootItems.Shovel(new Item.Properties()));
 
-    public static final Supplier<Item> WORLDROOT_HOE =
+    public static final DeferredHolder<Item, Item>  WORLDROOT_HOE =
             SaintsDragonsCommon.ITEMS.register("worldroot_hoe",
                     () -> new ConfiguredWorldrootItems.Hoe(new Item.Properties()));
 
-    public static final Supplier<Item> IVY_THE_MERCHANT_SPAWN_EGG =
+    public static final DeferredHolder<Item, Item>  IVY_THE_MERCHANT_SPAWN_EGG =
             SaintsDragonsCommon.ITEMS.register("ivy_the_merchant_spawn_egg",
-                    () -> Services.PLATFORM.createSpawnEgg(
-                            ModEntities.IVY_THE_DRAGON_MERCHANT,
+                    () -> new SpawnEggItem(
+                            ModEntities.IVY_THE_DRAGON_MERCHANT.get(),
                             0x6B5B4B, 0xC2A27A,
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> IVY_OCTOPUS_PLUSHIE =
+    public static final DeferredHolder<Item, Item>  IVY_OCTOPUS_PLUSHIE =
             SaintsDragonsCommon.ITEMS.register("ivy_octopus_plushie",
                     () -> new IvyOctopusPlushieItem(
                             new Item.Properties()
@@ -204,82 +205,82 @@ public class ModItems {
                     ));
 
     // Block Items
-    public static final Supplier<Item> DRACONIAN_PELLUCIDA =
+    public static final DeferredHolder<Item, Item>  DRACONIAN_PELLUCIDA =
             SaintsDragonsCommon.ITEMS.register("draconian_pellucida",
                     () -> new BlockItem(ModBlocks.DRACONIAN_PELLUCIDA.get(), new Item.Properties()));
 
-    public static final Supplier<Item> DRACONIAN_NUCLEUS =
+    public static final DeferredHolder<Item, Item>  DRACONIAN_NUCLEUS =
             SaintsDragonsCommon.ITEMS.register("draconian_nucleus",
                     () -> new BlockItem(ModBlocks.DRACONIAN_NUCLEUS.get(), new Item.Properties()));
 
-//    public static final Supplier<Item> DRACONIC_CRUCIBLE =
+//    public static final DeferredHolder<Item, Item>  DRACONIC_CRUCIBLE =
 //            SaintsDragonsCommon.ITEMS.register("draconic_crucible",
 //                    () -> new BlockItem(ModBlocks.DRACONIC_CRUCIBLE.get(), new Item.Properties()));
 
-    public static final Supplier<Item> DRAGONHEART_ORE =
+    public static final DeferredHolder<Item, Item>  DRAGONHEART_ORE =
             SaintsDragonsCommon.ITEMS.register("dragonheart_ore",
                     () -> new BlockItem(ModBlocks.DRAGONHEART_ORE.get(), new Item.Properties()));
 
-    public static final Supplier<Item> DRAGONHEART_ALLOY_BLOCK =
+    public static final DeferredHolder<Item, Item>  DRAGONHEART_ALLOY_BLOCK =
             SaintsDragonsCommon.ITEMS.register("dragonheart_alloy_block",
                     () -> new BlockItem(ModBlocks.DRAGONHEART_ALLOY_BLOCK.get(), new Item.Properties()));
 
-    public static final Supplier<Item> DRAGONHEART_BLOCK =
+    public static final DeferredHolder<Item, Item>  DRAGONHEART_BLOCK =
             SaintsDragonsCommon.ITEMS.register("dragonheart_block",
                     () -> new BlockItem(ModBlocks.DRAGONHEART_BLOCK.get(), new Item.Properties()));
 
-    public static final Supplier<Item> DEEPSLATE_WORLDROOT_ORE =
+    public static final DeferredHolder<Item, Item>  DEEPSLATE_WORLDROOT_ORE =
             SaintsDragonsCommon.ITEMS.register("deepslate_worldroot_ore",
                     () -> new BlockItem(ModBlocks.DEEPSLATE_WORLDROOT_ORE.get(), new Item.Properties()));
 
-    public static final Supplier<Item> WORLDROOT_BLOCK =
+    public static final DeferredHolder<Item, Item>  WORLDROOT_BLOCK =
             SaintsDragonsCommon.ITEMS.register("worldroot_block",
                     () -> new BlockItem(ModBlocks.WORLDROOT_BLOCK.get(), new Item.Properties()));
 
-    public static final Supplier<Item> RAW_WORLDROOT_BLOCK =
+    public static final DeferredHolder<Item, Item>  RAW_WORLDROOT_BLOCK =
             SaintsDragonsCommon.ITEMS.register("raw_worldroot_block",
                     () -> new BlockItem(ModBlocks.RAW_WORLDROOT_BLOCK.get(), new Item.Properties()));
 
-    public static final Supplier<Item> IGNIVORUS_INCUBATOR_BLOCK =
+    public static final DeferredHolder<Item, Item>  IGNIVORUS_INCUBATOR_BLOCK =
             SaintsDragonsCommon.ITEMS.register("ignivorus_incubator_block",
                     () -> new BlockItem(ModBlocks.IGNIVORUS_INCUBATOR_BLOCK.get(), new Item.Properties()));
 
-    public static final Supplier<Item> RAEVYX_EGG =
+    public static final DeferredHolder<Item, Item>  RAEVYX_EGG =
             SaintsDragonsCommon.ITEMS.register("raevyx_egg",
                     () -> new BlockItem(ModBlocks.RAEVYX_EGG.get(),
                             new Item.Properties()));
 
-    public static final Supplier<Item> IGNIVORUS_EGG =
+    public static final DeferredHolder<Item, Item>  IGNIVORUS_EGG =
             SaintsDragonsCommon.ITEMS.register("ignivorus_egg",
                     () -> new BlockItem(ModBlocks.IGNIVORUS_EGG.get(),
                             new Item.Properties()));
 
-    public static final Supplier<Item> CINDERVANE_EGG =
+    public static final DeferredHolder<Item, Item>  CINDERVANE_EGG =
             SaintsDragonsCommon.ITEMS.register("cindervane_egg",
                     () -> new BlockItem(ModBlocks.CINDERVANE_EGG.get(),
                             new Item.Properties()));
 
-    public static final Supplier<Item> VARASUCHUS_EGG =
+    public static final DeferredHolder<Item, Item>  VARASUCHUS_EGG =
             SaintsDragonsCommon.ITEMS.register("varasuchus_egg",
                     () -> new BlockItem(ModBlocks.VARASUCHUS_EGG.get(),
                             new Item.Properties()));
 
-    public static final Supplier<Item> STEGONAUT_EGG =
+    public static final DeferredHolder<Item, Item>  STEGONAUT_EGG =
             SaintsDragonsCommon.ITEMS.register("stegonaut_egg",
                     () -> new BlockItem(ModBlocks.STEGONAUT_EGG.get(),
                             new Item.Properties()));
 
-    public static final Supplier<Item> VOLITANS_EGG =
+    public static final DeferredHolder<Item, Item>  VOLITANS_EGG =
             SaintsDragonsCommon.ITEMS.register("volitans_egg",
                     () -> new BlockItem(ModBlocks.VOLITANS_EGG.get(),
                             new Item.Properties()));
 
-    public static final Supplier<Item> ATROXIIA_EGG =
+    public static final DeferredHolder<Item, Item>  ATROXIIA_EGG =
             SaintsDragonsCommon.ITEMS.register("atroxiia_egg",
                     () -> new BlockItem(ModBlocks.ATROXIIA_EGG.get(),
                             new Item.Properties()));
 
-    public static final Supplier<Item> DRACONIC_CODEX =
+    public static final DeferredHolder<Item, Item>  DRACONIC_CODEX =
             SaintsDragonsCommon.ITEMS.register("draconic_codex",
                     () -> new DragonAllyBookItem(
                             new Item.Properties()
@@ -288,35 +289,35 @@ public class ModItems {
                     ));
 
     //it's unused but important
-    public static final Supplier<Item> DRAGON_ENCOUNTER_ICON =
+    public static final DeferredHolder<Item, Item>  DRAGON_ENCOUNTER_ICON =
             SaintsDragonsCommon.ITEMS.register("dragon_encounter_icon",
                     () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> DRACONIAN_NUCLEUS_PARTICLE_ICON =
+    public static final DeferredHolder<Item, Item>  DRACONIAN_NUCLEUS_PARTICLE_ICON =
             SaintsDragonsCommon.ITEMS.register("draconian_nucleus_particle_icon",
                     () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> DRAGON_BINDER_ICON =
+    public static final DeferredHolder<Item, Item>  DRAGON_BINDER_ICON =
             SaintsDragonsCommon.ITEMS.register("dragon_binder_icon",
                     () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> DRAGON_SCALE_ICON =
+    public static final DeferredHolder<Item, Item>  DRAGON_SCALE_ICON =
             SaintsDragonsCommon.ITEMS.register("dragon_scale_icon",
                     () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> WATER_SPLASH_ICON =
+    public static final DeferredHolder<Item, Item>  WATER_SPLASH_ICON =
             SaintsDragonsCommon.ITEMS.register("water_splash_icon",
                     () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> BLOOD_TEMPEST_ARMOR_SET_ICON =
+    public static final DeferredHolder<Item, Item>  BLOOD_TEMPEST_ARMOR_SET_ICON =
             SaintsDragonsCommon.ITEMS.register("blood_tempest_armor_set_icon",
                     () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> DRAGONLORD_ARMOR_SET_ICON =
+    public static final DeferredHolder<Item, Item>  DRAGONLORD_ARMOR_SET_ICON =
             SaintsDragonsCommon.ITEMS.register("dragonlord_armor_set_icon",
                     () -> new Item(new Item.Properties()));
 
-    public static final Supplier<Item> DRAGON_BRUSH =
+    public static final DeferredHolder<Item, Item>  DRAGON_BRUSH =
             SaintsDragonsCommon.ITEMS.register("dragon_brush",
                     () -> new DragonBrushItem(
                             new Item.Properties()
@@ -325,7 +326,7 @@ public class ModItems {
                     ));
     //end
 
-    public static final Supplier<Item> GOLDEN_DRAGON_BRUSH =
+    public static final DeferredHolder<Item, Item>  GOLDEN_DRAGON_BRUSH =
             SaintsDragonsCommon.ITEMS.register("golden_dragon_brush",
                     () -> new DragonBrushItem(
                             new Item.Properties()
@@ -333,7 +334,7 @@ public class ModItems {
                                     .durability(256)
                     ));
 
-    public static final Supplier<Item> SCALE_PLUCKER =
+    public static final DeferredHolder<Item, Item>  SCALE_PLUCKER =
             SaintsDragonsCommon.ITEMS.register("scale_plucker",
                     () -> new Item(
                             new Item.Properties()
@@ -341,7 +342,7 @@ public class ModItems {
                                     .durability(64)
                     ));
 
-    public static final Supplier<Item> RAW_MOOP =
+    public static final DeferredHolder<Item, Item>  RAW_MOOP =
             SaintsDragonsCommon.ITEMS.register("raw_moop",
                     () -> new Item(
                             new Item.Properties()
@@ -351,7 +352,7 @@ public class ModItems {
                                             .build())
                     ));
 
-    public static final Supplier<Item> COOKED_MOOP =
+    public static final DeferredHolder<Item, Item>  COOKED_MOOP =
             SaintsDragonsCommon.ITEMS.register("cooked_moop",
                     () -> new Item(
                             new Item.Properties()
@@ -361,24 +362,24 @@ public class ModItems {
                                             .build())
                     ));
 
-    public static final Supplier<Item> BUCKET_OF_MOOP =
+    public static final DeferredHolder<Item, Item>  BUCKET_OF_MOOP =
             SaintsDragonsCommon.ITEMS.register("bucket_of_moop",
-                    () -> Services.PLATFORM.createMobBucket(
-                            ModEntities.MOOP,
+                    () -> new MobBucketItem(
+                            ModEntities.MOOP.get(),
                             Fluids.WATER,
                             SoundEvents.BUCKET_EMPTY_FISH,
                             new Item.Properties()
                                     .stacksTo(1)
                     ));
 
-    public static final Supplier<Item> MOSSBACK =
+    public static final DeferredHolder<Item, Item>  MOSSBACK =
             SaintsDragonsCommon.ITEMS.register("mossback",
                     () -> new MossbackItem(
                             new Item.Properties()
                                     .stacksTo(16)
                     ));
 
-    public static final Supplier<Item> RAW_MOSSBACK =
+    public static final DeferredHolder<Item, Item>  RAW_MOSSBACK =
             SaintsDragonsCommon.ITEMS.register("raw_mossback",
                     () -> new Item(
                             new Item.Properties()
@@ -391,7 +392,7 @@ public class ModItems {
                                             .build())
                     ));
 
-    public static final Supplier<Item> COOKED_MOSSBACK =
+    public static final DeferredHolder<Item, Item>  COOKED_MOSSBACK =
             SaintsDragonsCommon.ITEMS.register("cooked_mossback",
                     () -> new Item(
                             new Item.Properties()
@@ -401,103 +402,103 @@ public class ModItems {
                                             .build())
                     ));
 
-    public static final Supplier<Item> RAEVYX_SCALE =
+    public static final DeferredHolder<Item, Item>  RAEVYX_SCALE =
             SaintsDragonsCommon.ITEMS.register("raevyx_scale",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> RAEVYX_WING_HIDE =
+    public static final DeferredHolder<Item, Item>  RAEVYX_WING_HIDE =
             SaintsDragonsCommon.ITEMS.register("raevyx_wing_hide",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> RAEVYX_WINGTALON =
+    public static final DeferredHolder<Item, Item>  RAEVYX_WINGTALON =
             SaintsDragonsCommon.ITEMS.register("raevyx_wingtalon",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> CINDERVANE_SCALE =
+    public static final DeferredHolder<Item, Item>  CINDERVANE_SCALE =
             SaintsDragonsCommon.ITEMS.register("cindervane_scale",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> SEARING_COAL =
+    public static final DeferredHolder<Item, Item>  SEARING_COAL =
             SaintsDragonsCommon.ITEMS.register("searing_coal",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> ANCIENT_DRAGONITE_FRAGMENT =
+    public static final DeferredHolder<Item, Item>  ANCIENT_DRAGONITE_FRAGMENT =
             SaintsDragonsCommon.ITEMS.register("ancient_dragonite_fragment",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> IGNIVORUS_SCALE =
+    public static final DeferredHolder<Item, Item>  IGNIVORUS_SCALE =
             SaintsDragonsCommon.ITEMS.register("ignivorus_scale",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> IGNIVORUS_WING_HIDE =
+    public static final DeferredHolder<Item, Item>  IGNIVORUS_WING_HIDE =
             SaintsDragonsCommon.ITEMS.register("ignivorus_wing_hide",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> IGNIVORUS_HEART =
+    public static final DeferredHolder<Item, Item>  IGNIVORUS_HEART =
             SaintsDragonsCommon.ITEMS.register("ignivorus_heart",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> IGNIVORUS_TOOTH =
+    public static final DeferredHolder<Item, Item>  IGNIVORUS_TOOTH =
             SaintsDragonsCommon.ITEMS.register("ignivorus_tooth",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> VARASUCHUS_SCALE =
+    public static final DeferredHolder<Item, Item>  VARASUCHUS_SCALE =
             SaintsDragonsCommon.ITEMS.register("varasuchus_scale",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> VOLITANS_SCALE =
+    public static final DeferredHolder<Item, Item>  VOLITANS_SCALE =
             SaintsDragonsCommon.ITEMS.register("volitans_scale",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> VOLITANS_SPINE =
+    public static final DeferredHolder<Item, Item>  VOLITANS_SPINE =
             SaintsDragonsCommon.ITEMS.register("volitans_spine",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> ARROW_OF_VENOM =
+    public static final DeferredHolder<Item, Item>  ARROW_OF_VENOM =
             SaintsDragonsCommon.ITEMS.register("arrow_of_venom",
                     () -> new ArrowOfVenomItem(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> STEGONAUT_SCALE =
+    public static final DeferredHolder<Item, Item>  STEGONAUT_SCALE =
             SaintsDragonsCommon.ITEMS.register("stegonaut_scale",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> ATROXIIA_SCALE =
+    public static final DeferredHolder<Item, Item>  ATROXIIA_SCALE =
             SaintsDragonsCommon.ITEMS.register("atroxiia_scale",
                     () -> new Item(
                             new Item.Properties()
                     ));
 
-    public static final Supplier<Item> STEGONAUT_BINDER =
+    public static final DeferredHolder<Item, Item>  STEGONAUT_BINDER =
             SaintsDragonsCommon.ITEMS.register("stegonaut_binder",
                     () -> new StegonautBinderItem(
                             new Item.Properties()
@@ -505,7 +506,7 @@ public class ModItems {
                                     .durability(0)
                     ));
 
-    public static final Supplier<Item> ATROXIIA_BINDER =
+    public static final DeferredHolder<Item, Item>  ATROXIIA_BINDER =
             SaintsDragonsCommon.ITEMS.register("atroxiia_binder",
                     () -> new AtroxiiaBinderItem(
                             new Item.Properties()
@@ -513,7 +514,7 @@ public class ModItems {
                                     .durability(0)
                     ));
 
-    public static final Supplier<Item> RAEVYX_BINDER =
+    public static final DeferredHolder<Item, Item>  RAEVYX_BINDER =
             SaintsDragonsCommon.ITEMS.register("raevyx_binder",
                     () -> new RaevyxBinderItem(
                             new Item.Properties()
@@ -521,7 +522,7 @@ public class ModItems {
                                     .durability(0)
                     ));
 
-    public static final Supplier<Item> CINDERVANE_BINDER =
+    public static final DeferredHolder<Item, Item>  CINDERVANE_BINDER =
             SaintsDragonsCommon.ITEMS.register("cindervane_binder",
                     () -> new CindervaneBinderItem(
                             new Item.Properties()
@@ -529,21 +530,21 @@ public class ModItems {
                                     .durability(0)
                     ));
 
-    public static final Supplier<Item> VARASUCHUS_BINDER =
+    public static final DeferredHolder<Item, Item>  VARASUCHUS_BINDER =
             SaintsDragonsCommon.ITEMS.register("varasuchus_binder",
                     () -> new VarasuchusBinderItem(
                             new Item.Properties()
                                     .stacksTo(1)
                                     .durability(0)
                     ));
-    public static final Supplier<Item> IGNIVORUS_BINDER =
+    public static final DeferredHolder<Item, Item>  IGNIVORUS_BINDER =
             SaintsDragonsCommon.ITEMS.register("ignivorus_binder",
                     () -> new IgnivorusBinderItem(
                             new Item.Properties()
                                     .stacksTo(1)
                                     .durability(0)
                     ));
-    public static final Supplier<Item> VOLITANS_BINDER =
+    public static final DeferredHolder<Item, Item>  VOLITANS_BINDER =
             SaintsDragonsCommon.ITEMS.register("volitans_binder",
                     () -> new VolitansBinderItem(
                             new Item.Properties()
@@ -551,7 +552,7 @@ public class ModItems {
                                     .durability(0)
                     ));
 
-    public static final Supplier<Item> NULLJAW_BINDER =
+    public static final DeferredHolder<Item, Item>  NULLJAW_BINDER =
             SaintsDragonsCommon.ITEMS.register("nulljaw_binder",
                     () -> new NulljawBinderItem(
                             new Item.Properties()
@@ -559,7 +560,7 @@ public class ModItems {
                                     .durability(0)
                     ));
 
-    public static final Supplier<Item> HEARTY_DRAGON_MEAL =
+    public static final DeferredHolder<Item, Item>  HEARTY_DRAGON_MEAL =
             SaintsDragonsCommon.ITEMS.register("hearty_dragon_meal",
                     () -> new HeartyDragonMealItem(
                             new Item.Properties()
@@ -569,7 +570,7 @@ public class ModItems {
                                             .saturationModifier(1.2f)
                                             .build())
                     ));
-    public static final Supplier<Item> DRACONIAN_CONTROLLER =
+    public static final DeferredHolder<Item, Item>  DRACONIAN_CONTROLLER =
             SaintsDragonsCommon.ITEMS.register("draconian_controller",
                     () -> new DraconianControllerItem(
                             new Item.Properties()
@@ -577,7 +578,7 @@ public class ModItems {
                                     .durability(0)
                     ));
 
-//    public static final Supplier<Item> BLEEDING_BOLT_MUSIC_DISC =
+//    public static final DeferredHolder<Item, Item>  BLEEDING_BOLT_MUSIC_DISC =
 //            SaintsDragonsCommon.ITEMS.register("bleeding_bolt_music_disc",
 //                    () -> new Record(
 //                            1,

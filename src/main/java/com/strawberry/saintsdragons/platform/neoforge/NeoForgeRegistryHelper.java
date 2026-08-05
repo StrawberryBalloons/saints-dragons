@@ -1,4 +1,4 @@
-package com.strawberry.saintsdragons.platform;
+package com.strawberry.saintsdragons.platform.neoforge;
 
 import com.strawberry.saintsdragons.platform.RegistryHelper;
 import net.minecraft.core.Registry;

@@ -46,6 +46,7 @@ public class SaintsDragonsCommon {
         ModSensorTypes.register(modEventBus);
         ModAttributes.register(modEventBus);
         ModMenus.register(modEventBus);
+//        ModEntities.register(modEventBus);
         ModSounds.register(modEventBus);
         ModParticles.register(modEventBus);
         SaintsCreativeTab.register(modEventBus);
@@ -65,12 +66,12 @@ public class SaintsDragonsCommon {
 //        DragonAttributeConfigLoader.bootstrap();
             SaintsDragonVariantRegistry.bootstrap();
         ModAbilities.register();
-//            ModEntities.register();
-//            ModBlocks.register();
-//            ModBlockEntities.register();
+            ModBlocks.register();
+            ModBlockEntities.register();
             ModItems.register();
 //        ModRecipes.register();
 //        ModPotions.register();
+
         NetworkHandler.register();
     }
 }

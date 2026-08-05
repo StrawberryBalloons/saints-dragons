@@ -1,26 +1,15 @@
 package com.strawberry.saintsdragons.common.network;
 
 import com.strawberry.saintsdragons.common.SaintsDragonsCommon;
-import net.minecraft.network.FriendlyByteBuf;
+import com.strawberry.saintsdragons.platform.NetworkHelper;
+import com.strawberry.saintsdragons.platform.Services;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
-import java.util.function.Supplier;
 public final class NetworkHandler {
-    private static final String PROTOCOL_VERSION = "1";
-
-    private static final SimpleChannel NETWORK =
-            NetworkRegistry.ChannelBuilder
-                    .named(SaintsDragonsCommon.rl("main"))
-                    .networkProtocolVersion(() -> PROTOCOL_VERSION)
-                    .clientAcceptedVersions(PROTOCOL_VERSION::equals)
-                    .serverAcceptedVersions(PROTOCOL_VERSION::equals)
-                    .simpleChannel();
+    private static final NetworkHelper NETWORK = Services.PLATFORM.getNetworkHelper();
     private static boolean registered = false;
 
     private NetworkHandler() {
