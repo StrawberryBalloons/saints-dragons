@@ -1,0 +1,215 @@
+package com.strawberry.saintsdragons.client.network;
+
+import com.strawberry.saintsdragons.client.camera.ClientCameraImpulse;
+import com.strawberry.saintsdragons.client.camera.BloodTempestKatanaVisuals;
+import com.strawberry.saintsdragons.client.camera.DragonlordFlightVisuals;
+import com.strawberry.saintsdragons.client.camera.DragonlordFlightBoostController;
+import com.strawberry.saintsdragons.client.renderer.vfx.BloodTempestSonicRingTrail;
+import com.strawberry.saintsdragons.sound.client.DragonSoundRuntime;
+import com.strawberry.saintsdragons.client.sound.SwarmBattleMusicController;
+import com.strawberry.saintsdragons.client.ui.DragonUIRegistry;
+import com.strawberry.saintsdragons.client.ui.DraconicCodexScreen;
+import com.strawberry.saintsdragons.client.ui.dialogue.IvyDialogueScreen;
+import com.strawberry.saintsdragons.client.ui.dialogue.IvyDialogueResumeQueue;
+import com.strawberry.saintsdragons.client.ui.codex.CodexDragonEntry;
+import com.strawberry.saintsdragons.common.network.BloodTempestAfterimageProfile;
+import com.strawberry.saintsdragons.common.network.MessageDraconicCodexList;
+import com.strawberry.saintsdragons.common.network.MessageDialogueOpen;
+import com.strawberry.saintsdragons.common.network.MessageGlobalAllyDelta;
+import com.strawberry.saintsdragons.common.network.MessageGlobalAllyList;
+import com.strawberry.saintsdragons.common.network.MessageDragonAbilityDebugBox;
+import com.strawberry.saintsdragons.common.network.MessageDragonPathDebug;
+import com.strawberry.saintsdragons.common.network.MessageDragonBrainDebug;
+import com.strawberry.saintsdragons.common.network.MessageDragonMeleeMode;
+import com.strawberry.saintsdragons.common.network.MessageDragonlordFlightBoost;
+import com.strawberry.saintsdragons.common.network.MessageDragonMovingSound;
+import com.strawberry.saintsdragons.common.network.MessageBloodTempestAfterimage;
+import com.strawberry.saintsdragons.common.network.MessageCameraImpulse;
+import com.strawberry.saintsdragons.common.network.MessageMountedTeleport;
+import com.strawberry.saintsdragons.common.network.MessageSwarmBattleMusic;
+import com.strawberry.saintsdragons.common.network.MessageSwarmWaveBar;
+import com.strawberry.saintsdragons.client.debug.DragonAbilityDebugClient;
+import com.strawberry.saintsdragons.client.debug.DragonPathDebugClient;
+import com.strawberry.saintsdragons.client.debug.DragonBrainDebugClient;
+import com.strawberry.saintsdragons.client.ui.SwarmWaveBarOverlay;
+ import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+
+@OnlyIn(Dist.CLIENT)
+public final class ClientPacketHandlers {
+    private ClientPacketHandlers() {
+    }
+
+    public static void handleDraconicCodexList(MessageDraconicCodexList message) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.screen instanceof DraconicCodexScreen codexScreen) {
+            java.util.List<CodexDragonEntry> entries = new java.util.ArrayList<>();
+            for (MessageDraconicCodexList.Entry entry : message.entries()) {
+                entries.add(new CodexDragonEntry(
+                        entry.entityId(),
+                        entry.displayName(),
+                        entry.currentHealth(),
+                        entry.maxHealth(),
+                        entry.armor(),
+                        entry.hunger(),
+                        entry.happiness(),
+                        entry.variantId(),
+                        entry.variantResourceId(),
+                        entry.genderId(),
+                        entry.genderKnown(),
+                        entry.dragonType(),
+                        entry.isBaby(),
+                        entry.brushingAvailable(),
+                        entry.brushingProgressPercent(),
+                        entry.posX(),
+                        entry.posY(),
+                        entry.posZ(),
+                        entry.biomeId()
+                ));
+            }
+            codexScreen.updateDragonList(entries);
+        }
+    }
+
+    public static void handleGlobalAllyList(MessageGlobalAllyList message) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.screen instanceof DraconicCodexScreen codexScreen) {
+            codexScreen.updateAllyList(message.allyList());
+        }
+    }
+
+    public static void handleGlobalAllyDelta(MessageGlobalAllyDelta message) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.screen instanceof DraconicCodexScreen codexScreen) {
+            if (message.isAdd()) {
+                codexScreen.addAlly(message.username());
+            } else {
+                codexScreen.removeAlly(message.username());
+            }
+        }
+    }
+
+    public static void handleMeleeMode(MessageDragonMeleeMode message) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null) {
+            return;
+        }
+        DragonUIRegistry.getMeleeModeNotification()
+                .showNotification(message.mode());
+    }
+
+    public static void handleDragonMovingSound(MessageDragonMovingSound message) {
+        DragonSoundRuntime.playMoving(
+                message.entityId(),
+                message.soundId(),
+                message.volume(),
+                message.pitch(),
+                message.durationTicks()
+        );
+    }
+
+    public static void handleBloodTempestAfterimage(MessageBloodTempestAfterimage message) {
+        com.strawberry.saintsdragons.client.renderer.vfx.BloodTempestAfterimageTrail.start(
+                message.entityId(), message.profile(), message.origin(), message.destination());
+
+        Minecraft minecraft = Minecraft.getInstance();
+        if (message.profile() == BloodTempestAfterimageProfile.KATANA_DASH
+                && message.destination() != null
+                && message.origin() != null) {
+            BloodTempestSonicRingTrail.start(
+                    message.entityId(), message.origin(), message.destination());
+            if (minecraft.player != null && minecraft.player.getId() == message.entityId()) {
+                BloodTempestKatanaVisuals.startZip();
+                ClientCameraImpulse.trigger(1.0F, 7);
+            }
+        }
+    }
+
+    public static void handleCameraImpulse(MessageCameraImpulse message) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null || message.radius() <= 0.0F) {
+            return;
+        }
+
+        double distance = minecraft.player.position().distanceTo(message.origin());
+        if (distance > message.radius()) {
+            return;
+        }
+        float proximity = 1.0F - Mth.clamp((float) (distance / message.radius()), 0.0F, 1.0F);
+        ClientCameraImpulse.trigger(message.intensity() * (0.35F + proximity * 0.65F), message.durationTicks());
+    }
+
+    public static void handleDragonlordFlightBoost(MessageDragonlordFlightBoost message) {
+        DragonlordFlightBoostController.startBoost(message.durationTicks());
+        DragonlordFlightVisuals.startBoost();
+    }
+
+    public static void handleMountedTeleport(MessageMountedTeleport message) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null || minecraft.level == null) {
+            return;
+        }
+
+        net.minecraft.world.entity.Entity vehicle = minecraft.level.getEntity(message.entityId());
+        if (vehicle == null) {
+            return;
+        }
+
+        RandomSource random = minecraft.level.random;
+        for (int i = 0; i < 128; ++i) {
+            double progress = (double) i / 127.0D;
+            double x = Mth.lerp(progress, message.originX(), message.x())
+                    + (random.nextDouble() - 0.5D) * vehicle.getBbWidth() * 2.0D;
+            double y = Mth.lerp(progress, message.originY(), message.y())
+                    + random.nextDouble() * vehicle.getBbHeight();
+            double z = Mth.lerp(progress, message.originZ(), message.z())
+                    + (random.nextDouble() - 0.5D) * vehicle.getBbWidth() * 2.0D;
+            minecraft.level.addParticle(
+                    ParticleTypes.PORTAL,
+                    x,
+                    y,
+                    z,
+                    (random.nextDouble() - 0.5D) * 0.2D,
+                    (random.nextDouble() - 0.5D) * 0.2D,
+                    (random.nextDouble() - 0.5D) * 0.2D
+            );
+        }
+
+        vehicle.moveTo(message.x(), message.y(), message.z(), message.yRot(), message.xRot());
+    }
+
+    public static void handleSwarmBattleMusic(MessageSwarmBattleMusic message) {
+        SwarmBattleMusicController.signal(message.active(), message.durationTicks());
+    }
+
+    public static void handleSwarmWaveBar(MessageSwarmWaveBar message) {
+        SwarmWaveBarOverlay.signal(message.active(), message.wave(), message.progress(), message.durationTicks());
+    }
+
+    public static void handleAbilityDebugBox(MessageDragonAbilityDebugBox message) {
+        DragonAbilityDebugClient.addBox(message.box(), message.colorRgb(), message.lifetimeTicks());
+    }
+
+    public static void handleDragonPathDebug(MessageDragonPathDebug message) {
+        DragonPathDebugClient.apply(message);
+    }
+
+    public static void handleDragonBrainDebug(MessageDragonBrainDebug message) {
+        DragonBrainDebugClient.apply(message);
+    }
+
+    public static void handleDialogueOpen(MessageDialogueOpen message) {
+        IvyDialogueResumeQueue.openOrQueue(message);
+    }
+
+    public static void handleDialogueClose() {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.screen instanceof IvyDialogueScreen) {
+            minecraft.setScreen(null);
+        }
+    }
+}

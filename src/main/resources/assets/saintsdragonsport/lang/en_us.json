@@ -1,0 +1,13 @@
+{
+  "itemGroup.saintsdragonsport": "Example Mod Tab",
+  "block.saintsdragonsport.example_block": "Example Block",
+  "item.saintsdragonsport.example_item": "Example Item",
+
+  "saintsdragonsport.configuration.title": "SaintsDragonsPort Configs",
+  "saintsdragonsport.configuration.section.saintsdragonsport.common.toml": "SaintsDragonsPort Configs",
+  "saintsdragonsport.configuration.section.saintsdragonsport.common.toml.title": "SaintsDragonsPort Configs",
+  "saintsdragonsport.configuration.items": "Item List",
+  "saintsdragonsport.configuration.logDirtBlock": "Log Dirt Block",
+  "saintsdragonsport.configuration.magicNumberIntroduction": "Magic Number Text",
+  "saintsdragonsport.configuration.magicNumber": "Magic Number"
+}
